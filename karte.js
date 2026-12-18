@@ -26,20 +26,24 @@ window.KARTE = {
       { name: "Gemischter Salat", preis: 7.9, en: "Mixed salad" } ] },
 
     { rubrik: "Hauptspeisen", rubrikEn: "Main courses", bild: "bilder/haupt.jpg", gerichte: [
-      { name: "Grillteller", preis: 26.9, de: "Hühnerfilet · Rinderfilet · Würstl · mediterranes Gemüse · Kräuterbutter · Saucen · Pommes", en: "Chicken & beef fillet · sausages · vegetables · herb butter · fries" },
+      { name: "Grillteller", preis: 26.9, de: "Huhn & Rind · Würstl · Gemüse · Kräuterbutter · Saucen · Pommes", en: "Chicken & beef · sausages · vegetables · sauces · fries" },
       { name: "Wiener Schnitzel vom Huhn", preis: 18.9, de: "Pommes Frites", en: "Chicken schnitzel Viennese style · fries" },
       { name: "Cordon Bleu", preis: 21.5, de: "Pommes Frites", en: "Cordon bleu · fries" },
       { name: "Backhendlsalat", preis: 18.5, de: "Gebackenes Hühnerfilet · Kartoffelsalat · Kürbiskernöl", en: "Breaded chicken · potato salad · pumpkin seed oil" } ] },
 
-    { rubrik: "Pasta", rubrikEn: "Tagliatelle", bild: "bilder/pasta.jpg", gerichte: [
+    { rubrik: "Tagliatelle", rubrikEn: "Tagliatelle with …", bild: "bilder/pasta.jpg", gerichte: [
       { name: "mit Hühnerstreifen", preis: 18.5, de: "Pilze · Rahmsauce", en: "Chicken strips · mushrooms · cream sauce" },
       { name: "mit Lachs", preis: 19.5, de: "Spinat · Rahmsauce", en: "Salmon · spinach · cream sauce" },
-      { name: "mit Rinderfiletstreifen", preis: 21.9, de: "Kirschtomaten · Rahmsauce", en: "Beef fillet strips · cherry tomatoes · cream sauce" },
-      { name: "mit Sauce Bolognese", preis: 15.5, en: "Bolognese sauce" },
-      { name: "mit Tomatensauce", preis: 12.5, de: "Basilikum", en: "Tomato sauce · basil" } ] },
+      { name: "mit Rinderfiletstreifen", preis: 21.9, de: "Kirschtomaten · Rahmsauce", en: "Beef fillet strips · cherry tomatoes · cream sauce" } ] },
 
-    { rubrik: "Lasagne & Fisch", rubrikEn: "Lasagne & fish", bild: "bilder/fisch.jpg", gerichte: [
-      { name: "Lasagne al Forno", preis: 16.5, en: "Lasagne al forno" },
+
+
+    { rubrik: "Pasta", rubrikEn: "Pasta", bild: "bilder/salate.jpg", gerichte: [
+      { name: "Tagliatelle Bolognese", preis: 15.5, en: "Tagliatelle · Bolognese sauce" },
+      { name: "Tagliatelle mit Tomatensauce", preis: 12.5, de: "Basilikum", en: "Tagliatelle · tomato sauce · basil" },
+      { name: "Lasagne al Forno", preis: 16.5, en: "Lasagne al forno" } ] },
+
+    { rubrik: "Fisch", rubrikEn: "Fish", bild: "bilder/fisch.jpg", gerichte: [
       { name: "Zanderfilet", preis: 24.5, de: "Mediterranes Gemüse · Reis · Kräuterbutter", en: "Pike-perch fillet · vegetables · rice · herb butter" },
       { name: "Dorschfilet gebacken", preis: 18.5, de: "Kartoffelsalat · Sauce Tartare", en: "Breaded cod fillet · potato salad · tartare sauce" } ] },
 
@@ -50,36 +54,42 @@ window.KARTE = {
       { name: "Wok-Pfanne mit Rinderfilet", preis: 23.5, de: "Wokgemüse · Sweet-Chili-Sauce · Reis", en: "Beef fillet · vegetables · sweet chili sauce · rice" } ] },
 
     { rubrik: "Burger", rubrikEn: "Burgers", bild: "bilder/burger.jpg", gross: true, gerichte: [
-      { name: "Homestyle Burger", preis: 17.5, de: "Rinder-Patty · Cheddar · Salat · Tomate · Zwiebel · Sauce Speziale · Pommes", en: "Beef patty · cheddar · salad · tomato · onion · fries" },
-      { name: "Chicken Burger", preis: 16.5, de: "Gebackenes Hühnerfilet · Sauce Speziale · Salat · Tomate · Zwiebel · Pommes", en: "Breaded chicken · salad · tomato · onion · fries" } ] },
+      { name: "Homestyle Burger", preis: 17.5, de: "Rinder-Patty · Cheddar · Salat · Tomate · Zwiebel · Sauce Speziale · Pommes", en: "Beef patty · cheddar · salad · tomato · onion · special sauce · fries" },
+      { name: "Chicken Burger", preis: 16.5, de: "Gebackenes Hühnerfilet · Sauce Speziale · Salat · Tomate · Zwiebel · Pommes", en: "Breaded chicken · special sauce · salad · tomato · onion · fries" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Homemade pizza", bild: "bilder/pizza1.jpg", gerichte: [
-      { name: "Margherita", preis: 11.9, de: "Tomatensauce · Mozzarella · Oregano", en: "Tomato sauce · mozzarella · oregano" },
-      { name: "Salami", preis: 14.9, de: "Tomatensauce · Mozzarella · Salami", en: "Tomato sauce · mozzarella · salami" },
-      { name: "Funghi", preis: 13.9, de: "Tomatensauce · Mozzarella · Pilze", en: "Tomato sauce · mozzarella · mushrooms" },
-      { name: "Cardinale", preis: 14.9, de: "Tomatensauce · Mozzarella · Schinken", en: "Tomato sauce · mozzarella · ham" },
-      { name: "Tonno", preis: 14.9, de: "Tomatensauce · Mozzarella · Oliven · Thunfisch · Zwiebel", en: "Tomato sauce · mozzarella · olives · tuna · onion" } ] },
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Homemade pizza", bild: "bilder/pizza1.jpg",
+      fuss: "Alle mit Tomatensauce, Mozzarella & Oregano · all with tomato, mozzarella", gerichte: [
+      { name: "Margherita", preis: 11.9, de: "Der Klassiker", en: "The classic" },
+      { name: "Salami", preis: 14.9, de: "mit Salami", en: "with salami" },
+      { name: "Funghi", preis: 13.9, de: "mit Pilzen", en: "with mushrooms" },
+      { name: "Cardinale", preis: 14.9, de: "mit Schinken", en: "with ham" } ] },
 
     { rubrik: "Hausgemachte Pizza", rubrikEn: "Homemade pizza", bild: "bilder/pizza2.jpg",
-      fuss: "Alle Pizzen mit Oregano · Extra-Zutat + € 2,– · Extra topping + € 2", gerichte: [
-      { name: "Diavolo Piccante", preis: 15.9, de: "Scharfe Salami · Chili · Pfefferoni · Knoblauch · Zwiebel", en: "Spicy salami · chili · peppers · garlic · onion" },
-      { name: "Spinaci", preis: 15.9, de: "Spinat · Feta · Zwiebel · Knoblauch", en: "Spinach · feta · onion · garlic" },
+      fuss: "Alle mit Tomatensauce, Mozzarella & Oregano · all with tomato, mozzarella", gerichte: [
+      { name: "Tonno", preis: 14.9, de: "Thunfisch · Oliven · Zwiebel", en: "Tuna · olives · onion" },
+      { name: "Diavolo Piccante", preis: 15.9, de: "Scharfe Salami · Chili · Pfefferoni · Knoblauch · Zwiebel", en: "Spicy salami · chili · hot peppers · garlic · onion" },
+      { name: "Spinaci", preis: 15.9, de: "Spinat · Feta · Zwiebel · Knoblauch", en: "Spinach · feta · onion · garlic" } ] },
+
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Homemade pizza", bild: "bilder/pizza3.jpg",
+      fuss: "Extra-Zutat + € 2,– (Mais, Zwiebel, Oliven, Salami, scharfe Salami, Schinken, Knoblauch) · Extra topping + € 2", gerichte: [
       { name: "Camembert", preis: 16.5, de: "Schinken · Salami · Camembert", en: "Ham · salami · camembert" },
       { name: "Parma", preis: 16.9, de: "Parmaschinken · Rucola · Parmesan", en: "Parma ham · rocket · Parmesan" },
-      { name: "The Place", preis: 16.5, de: "Schinken · Salami · Speck · Zwiebel · Pfefferoni · Oliven", en: "Ham · salami · bacon · onion · peppers · olives" } ] },
+      { name: "The Place", preis: 16.5, de: "Schinken · Salami · Speck · Zwiebel · Pfefferoni · Oliven", en: "Ham · salami · bacon · onion · hot peppers · olives" } ] },
 
     { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert1.jpg", gerichte: [
       { name: "Warmer Schokoladenkuchen", preis: 10.5, de: "Vanilleeis · Sahne", en: "Warm chocolate cake · vanilla ice cream · cream" },
       { name: "Crème brûlée", preis: 7.5 },
       { name: "Weißes Schokoladenmousse", preis: 9.5, de: "Früchte", en: "White chocolate mousse · fruits" },
-      { name: "Crêpes mit Marillenmarmelade", preis: 7.9, de: "2 Stück", en: "2 crêpes · apricot jam" },
-      { name: "Crêpes mit Nutella", preis: 8.5, de: "2 Stück", en: "2 crêpes · Nutella" } ] },
+      { name: "Crêpes mit Marillenmarmelade", preis: 7.9, de: "2 Stück", en: "2 crêpes · apricot jam" } ] },
+
+    { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert3.jpg", gerichte: [
+      { name: "Crêpes mit Nutella", preis: 8.5, de: "2 Stück", en: "2 crêpes · Nutella" },
+      { name: "Eispalatschinke", preis: 10.5, de: "1 Stück · Schokoladensauce · Vanilleeis · Nüsse", en: "Pancake · chocolate sauce · vanilla ice cream · nuts" },
+      { name: "Apfelstrudel mit Schlagobers", preis: 9.9, en: "Apple strudel · whipped cream" } ] },
 
     { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert2.jpg", gerichte: [
-      { name: "Eispalatschinke", preis: 10.5, de: "Schokoladensauce · Vanilleeis · Nüsse", en: "Pancake · chocolate sauce · vanilla ice cream · nuts" },
-      { name: "Apfelstrudel mit Schlagobers", preis: 9.9, en: "Apple strudel · whipped cream" },
       { name: "Apfelstrudel mit Vanillesauce", preis: 11.5, en: "Apple strudel · vanilla sauce" },
       { name: "Heiße Liebe", preis: 9.9, de: "3 Kugeln Vanilleeis · warme Himbeeren · Sahne", en: "Vanilla ice cream · hot raspberries · cream" },
-      { name: "Dessertvariation", preis: 19.5, de: "Schokokuchen · Crème brûlée · Mousse · Eis · Früchte", en: "Dessert variation" } ] }
+      { name: "Dessertvariation", preis: 19.5, de: "Schokokuchen · Crème brûlée · Mousse · Eis · Früchte", en: "Chocolate cake · crème brûlée · mousse · ice cream · fruits" } ] }
   ]
 };
