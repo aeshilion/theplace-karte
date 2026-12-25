@@ -1,5 +1,4 @@
 // Speisekarte The Place Flachau – hier Gerichte und Preise ändern.
-// gross: false = kleinere Schrift für Folien mit langen Zutatenlisten.
 // Preis als Zahl (18.9 = € 18,90). Quelle: Druckkarte 2027 V3 (25.12.2026).
 window.KARTE = {
   einstellungen: {
@@ -35,38 +34,40 @@ window.KARTE = {
     { rubrik: "Lasagne", rubrikEn: "", bild: "bilder/fisch.jpg", gerichte: [
       { name: "Lasagne à la Place", preis: 17.9, en: "Pasta sheets with minced beef" } ] },
 
-    { rubrik: "Wok & Thai", rubrikEn: "Wahlweise mit · With a choice of", bild: "bilder/thai.jpg", gross: false, gerichte: [
+    { rubrik: "Wok & Thai", rubrikEn: "Wahlweise mit · With a choice of", bild: "bilder/thai.jpg", gerichte: [
       { name: "Rinderfilet", preis: 21.9, de: "Wok-Gemüse · Rinderfiletstreifen · Reis · Leicht scharfe Sweet-Chili-Sauce", en: "Wok vegetables · beef fillet strips · rice · mildly spicy sweet chili sauce" },
       { name: "Garnelen", preis: 21.9, de: "Wok-Gemüse · Garnelen · Reis · Leicht scharfe Sweet-Chili-Sauce", en: "Wok vegetables · prawns · rice · mildly spicy sweet chili sauce" },
       { name: "Huhn", preis: 18.5, de: "Wok-Gemüse · Hühnerbruststreifen · Reis · Leicht scharfe Sweet-Chili-Sauce", en: "Wok vegetables · chicken breast strips · rice · mildly spicy sweet chili sauce" } ] },
 
-    { rubrik: "Wok & Thai", rubrikEn: "Thai curry", bild: "bilder/thai.jpg", gross: false, gerichte: [
+    { rubrik: "Wok & Thai", rubrikEn: "Thai curry", bild: "bilder/thai.jpg", gerichte: [
       { name: "Thai-Curry Gemüse", preis: 16.5, de: "Wok-Gemüse · Reis · Curry-Kurkuma-Ingwer-Sauce", en: "Wok vegetables · rice · curry, turmeric and ginger sauce" },
       { name: "Thai-Curry Huhn", preis: 18.5, de: "Wok-Gemüse · Hühnerbruststreifen · Reis · Curry-Kurkuma-Ingwer-Sauce", en: "Wok vegetables · chicken breast strips · rice · curry, turmeric and ginger sauce" } ] },
 
-    { rubrik: "Burger", rubrikEn: "Burgers", bild: "bilder/burger.jpg", gross: false, gerichte: [
+    { rubrik: "Burger", rubrikEn: "Burgers", bild: "bilder/burger.jpg", gerichte: [
       { name: "Homestyle Burger", preis: 17.5, de: "Rinderpatty · Cheddar · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Beef patty · cheddar · lettuce · tomatoes · onion · sauce · French fries" },
       { name: "Crispy Chicken Burger", preis: 17.5, de: "Gebackenes Crispy-Hühnerpatty · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Crispy fried chicken patty · lettuce · tomatoes · onion · sauce · French fries" },
       { name: "Veggie Burger", preis: 14.9, de: "Gebackenes Gemüsepatty · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Breaded vegetable patty · lettuce · tomatoes · onion · sauce · French fries" } ] },
 
-    { rubrik: "Hauptspeisen", rubrikEn: "Main courses", bild: "bilder/haupt.jpg", gross: false, gerichte: [
+    { rubrik: "Hauptspeisen", rubrikEn: "Main courses", bild: "bilder/haupt.jpg", gerichte: [
       { name: "Grillplatte", preis: 27.9, de: "Rinderfilet · Hühnerbrustfilet · Mediterranes Gemüse · Kräuterbutter · Pommes frites · Verschiedene Saucen", en: "Beef fillet · chicken breast fillet · Mediterranean vegetables · herb butter · French fries · various sauces" },
       { name: "Wiener Schnitzel", preis: 18.9, de: "Schnitzel · Pommes frites", en: "Wiener schnitzel · French fries" },
       { name: "Cordon bleu", preis: 22.9, de: "Gebackenes Hühnerfilet, gefüllt mit Schinken und Käse · Pommes frites", en: "Fried chicken fillet filled with ham and cheese · French fries" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gross: false, gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "Margherita", preis: 11.9, de: "Tomatensauce · Mozzarella · Oregano", en: "Tomato sauce · mozzarella · oregano" },
       { name: "Salami", preis: 14.9, de: "Tomatensauce · Mozzarella · Salami · Oregano", en: "Tomato sauce · mozzarella · salami · oregano" },
       { name: "Cardinale", preis: 14.9, de: "Tomatensauce · Mozzarella · Schinken · Oregano", en: "Tomato sauce · mozzarella · ham · oregano" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gross: false, gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "Tonno", preis: 15.9, de: "Tomatensauce · Mozzarella · Thunfisch · Zwiebel · Oliven · Oregano", en: "Tomato sauce · mozzarella · tuna · onion · olives · oregano" },
       { name: "Americano", preis: 15.9, de: "Tomatensauce · Mozzarella · Salami · Mais · Oregano", en: "Tomato sauce · mozzarella · salami · corn · oregano" },
       { name: "Diavolo Piccante", preis: 16.9, de: "Tomatensauce · Mozzarella · Scharfe Salami · Pfefferoni · Chili · Knoblauch · Zwiebel · Oregano", en: "Tomato sauce · mozzarella · spicy salami · pepperoncini · chili · garlic · onion · oregano" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gross: false, gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "The Place", preis: 17.9, de: "Tomatensauce · Mozzarella · Salami · Schinken · Speck · Zwiebel · Pfefferoni · Oliven · Mais · Oregano", en: "Tomato sauce · mozzarella · salami · ham · bacon · onion · pepperoncini · olives · corn · oregano" },
-      { name: "Parma", preis: 18.9, de: "Tomatensauce · Mozzarella · Prosciutto crudo · Parmigiano · Rucola · Oregano", en: "Tomato sauce · mozzarella · prosciutto crudo · Parmigiano · rocket · oregano" },
+      { name: "Parma", preis: 18.9, de: "Tomatensauce · Mozzarella · Prosciutto crudo · Parmigiano · Rucola · Oregano", en: "Tomato sauce · mozzarella · prosciutto crudo · Parmigiano · rocket · oregano" } ] },
+
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "Extra-Zutaten", preis: 2, de: "Mais · Zwiebel · Knoblauch · Oliven · Champignons · Pfefferoni · Salami · Schinken · Speck · Mozzarella", en: "Extra ingredients: corn · onion · garlic · olives · button mushrooms · pepperoncini · salami · ham · bacon · mozzarella" } ] },
 
     { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert1.jpg", gerichte: [

@@ -25,26 +25,24 @@
   .folie { position:absolute; top:0; right:0; bottom:0; left:0; opacity:0; transition:opacity .8s ease; display:flex; }
   .folie.an { opacity:1; }
   .folie.rechts { flex-direction:row-reverse; }
-  .foto { position:relative; width:768px; height:1080px; overflow:hidden; flex:none; }
+  .foto { position:relative; width:620px; height:1080px; overflow:hidden; flex:none; }
   .bild { width:100%; height:100%; object-fit:cover; transform:scale(1); }
   .folie.zoom .bild { transform:scale(1.06); transition:transform var(--dauer,12s) linear; }
   .foto::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg,rgba(10,4,20,.85) 0%,rgba(10,4,20,.5) 18%,rgba(10,4,20,0) 36%); }
   .foto .logo { position:absolute; top:56px; left:50%; transform:translateX(-50%); width:340px; z-index:2; }
-  .text { flex:1; padding:70px 96px 64px; display:flex; flex-direction:column; position:relative;
+  .text { flex:1; padding:56px 80px 56px; display:flex; flex-direction:column; position:relative;
           background:radial-gradient(120% 90% at 100% 0%,#2a1446 0%,var(--grund) 60%); }
   .rubrik { font-size:92px; font-weight:700; line-height:1; letter-spacing:.5px; }
   .rubrikEn { font-size:40px; font-style:italic; color:var(--akzent); margin-top:8px; }
   .strich { width:120px; height:5px; background:linear-gradient(90deg,var(--pink),#7a3fe0); margin:24px 0 10px; border-radius:3px; }
   .liste { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
   .gericht { display:grid; grid-template-columns:1fr auto; column-gap:40px; }
-  .name { font-size:48px; font-weight:700; line-height:1.08; }
-  .preis { font-size:48px; font-weight:700; color:var(--akzent); white-space:nowrap; }
-  .de { grid-column:1/3; font-size:36px; line-height:1.2; margin-top:4px; opacity:.95; }
-  .en { grid-column:1/3; font-size:32px; font-style:italic; line-height:1.2; opacity:.85; margin-top:2px; }
-  .gross .name,.gross .preis { font-size:62px; }
-  .gross .de { font-size:42px; } .gross .en { font-size:36px; }
+  .name { font-size:calc(48px * var(--g,1)); font-weight:700; line-height:1.08; }
+  .preis { font-size:calc(48px * var(--g,1)); font-weight:700; color:var(--akzent); white-space:nowrap; }
+  .de { grid-column:1/3; font-size:calc(36px * var(--g,1)); line-height:1.2; margin-top:4px; opacity:.95; }
+  .en { grid-column:1/3; font-size:calc(32px * var(--g,1)); font-style:italic; line-height:1.2; opacity:.85; margin-top:2px; }
   .fuss { font-size:30px; color:var(--akzent); margin:6px 0 14px; }
-  .balken { position:absolute; left:96px; right:96px; bottom:32px; height:4px; background:rgba(255,255,255,.12); border-radius:2px; overflow:hidden; }
+  .balken { position:absolute; left:80px; right:80px; bottom:32px; height:4px; background:rgba(255,255,255,.12); border-radius:2px; overflow:hidden; }
   .balken i { display:block; height:100%; width:0; }
   .folie.zoom .balken i { width:100%; background:var(--akzent); transition:width var(--dauer,12s) linear; }
   .auftakt .voll { position:absolute; top:0; right:0; bottom:0; left:0; }
@@ -140,8 +138,7 @@
 
   const els = K.folien.map(f => {
     const d = document.createElement('section');
-    const gross = f.gross !== undefined ? f.gross : (f.gerichte && f.gerichte.length <= 3);   // ohne ??, für alte Smart-TVs
-    d.className = 'folie' + (f.art === 'auftakt' ? ' auftakt' : '') + (gross ? ' gross' : '');
+    d.className = 'folie' + (f.art === 'auftakt' ? ' auftakt' : '');
     d.style.setProperty('--dauer', dauer(f) + 's');
     if (f.art === 'auftakt') {
       d.innerHTML = `<div class="voll"><img class="bild" src="${esc(f.bild)}" alt=""></div><div class="schleier"></div>
@@ -155,14 +152,15 @@
     return d;
   });
 
-  // Enge prüfen: weniger als 20 px Luft je Gericht → Warnung (?pruefen markiert rot)
-  function ueberlauf() {
+  // Schrift je Folie so groß wie möglich (gelesen wird aus Entfernung); passt selbst Stufe 1 nicht, warnt ?pruefen rot
+  function einpassen() {
     els.forEach((d, i) => {
       const l = d.querySelector('.liste'); if (!l) return;
-      let h = 0; [...l.children].forEach(c => h += c.getBoundingClientRect().height);
-      const frei = l.getBoundingClientRect().height - h;
-      d.dataset.frei = Math.round(frei);
-      if (frei < 20 * l.children.length) { console.warn('Folie ' + (i + 1) + ' zu eng: ' + Math.round(frei) + ' px frei'); if (pruefen) d.classList.add('warnung'); }
+      const luft = () => { let h = 0; [...l.children].forEach(c => h += c.offsetHeight); return (l.clientHeight - h) / l.children.length; };
+      let g = 1.6;
+      do d.style.setProperty('--g', g); while (luft() < 24 && (g = Math.round((g - .04) * 100) / 100) >= 1);
+      d.dataset.g = g; d.dataset.luft = Math.round(luft());
+      if (g < 1) { console.warn('Folie ' + (i + 1) + ' zu voll'); if (pruefen) d.classList.add('warnung'); }
     });
   }
 
@@ -188,7 +186,7 @@
 
   const bilder = [...new Set(K.folien.map(f => f.bild).concat('bilder/logo.png'))];
   Promise.all(bilder.map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; })))
-    .then(() => { ueberlauf(); zeige(); wach(); vorrat(); });
+    .then(() => { einpassen(); zeige(); wach(); vorrat(); });
 
   // Alles schon beim ersten Start speichern, damit ein Netzausfall den Schirm nicht leert (Name wie in sw.js)
   function vorrat() {
