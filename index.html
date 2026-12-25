@@ -130,7 +130,7 @@
 
   const els = K.folien.map(f => {
     const d = document.createElement('section');
-    const gross = f.gross || (f.gerichte && f.gerichte.length <= 3);
+    const gross = f.gross !== undefined ? f.gross : (f.gerichte && f.gerichte.length <= 3);   // ohne ??, für alte Smart-TVs
     d.className = 'folie' + (f.art === 'auftakt' ? ' auftakt' : '') + (gross ? ' gross' : '');
     d.style.setProperty('--dauer', dauer(f) + 's');
     if (f.art === 'auftakt') {
