@@ -1,5 +1,7 @@
 // Speisekarte The Place Flachau – hier Gerichte und Preise ändern.
 // art "blickfang" = ganzes Foto mit „ab“-Preis (günstigstes Gericht der Rubrik gleichen Namens, ohne zusatz: true).
+// art "uebersicht" = nur Namen und Preise aller Gerichte der Rubrik, kommt automatisch aus den Folien darunter.
+// art "inhalt" = alle Rubriken mit günstigstem Preis, kommt automatisch aus allen Folien.
 // Preis als Zahl (18.9 = € 18,90). Quelle: Druckkarte 2027 V3 (25.12.2026).
 window.KARTE = {
   einstellungen: {
@@ -11,6 +13,8 @@ window.KARTE = {
   folien: [
     { art: "auftakt", bild: "bilder/auftakt.jpg", dauer: 7,
       titel: "Restaurant & Bar", unter: "Speisekarte · Menu" },
+
+    { art: "inhalt", rubrik: "Unsere Karte", rubrikEn: "Our menu at a glance", bild: "bilder/gross-burger.jpg", dauer: 12 },
 
     { rubrik: "Suppen", rubrikEn: "Soups", bild: "bilder/suppen.jpg", gerichte: [
       { name: "Kaspressknödelsuppe", preis: 7.5, en: "Cheese dumpling soup" },
@@ -57,6 +61,7 @@ window.KARTE = {
       { name: "Cordon bleu", preis: 22.9, de: "Gebackenes Hühnerfilet, gefüllt mit Schinken und Käse · Pommes frites", en: "Fried chicken fillet filled with ham and cheese · French fries" } ] },
 
     { art: "blickfang", titel: "Hausgemachte Pizza", unter: "Homemade Italian-style pizza", bild: "bilder/gross-pizza.jpg", dauer: 6 },
+    { art: "uebersicht", rubrik: "Hausgemachte Pizza", rubrikEn: "Alle auf einen Blick · At a glance", bild: "bilder/pizza2.jpg", dauer: 12 },
     { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "Margherita", preis: 11.9, de: "Tomatensauce · Mozzarella · Oregano", en: "Tomato sauce · mozzarella · oregano" },
       { name: "Salami", preis: 14.9, de: "Tomatensauce · Mozzarella · Salami · Oregano", en: "Tomato sauce · mozzarella · salami · oregano" },
