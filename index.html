@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#120a1f">
+<meta name="theme-color" content="#f8f2e9">
 <title>The Place Flachau – Speisekarte</title>
 <meta name="description" content="Speisekarte von The Place Restaurant &amp; Bar in Flachau.">
 <meta property="og:type" content="website">
@@ -11,225 +11,38 @@
 <meta property="og:description" content="Restaurant &amp; Bar · Speisekarte · Menu">
 <!-- volle Adressen: beim Domainwechsel mitziehen -->
 <meta property="og:url" content="https://aeshilion.github.io/theplace-karte/">
-<meta property="og:image" content="https://aeshilion.github.io/theplace-karte/bilder/auftakt.jpg">
+<meta property="og:image" content="https://aeshilion.github.io/theplace-karte/bilder/blatt-1080.jpg">
 <link rel="icon" type="image/png" href="bilder/icon.png">
 <style>
-  :root { --grund:#120a1f; --text:#fff; --akzent:#c9a6ff; --pink:#e0399b; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { background:var(--grund); }
-  body { font-family:"Avenir Next Condensed","Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif; color:var(--text); }
-
-  /* ---------- Bildschirm (Querformat) ---------- */
-  body.schirm { width:100%; height:100vh; overflow:hidden; cursor:none; }
-  #buehne { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; background:var(--grund); overflow:hidden; }
-  .folie { position:absolute; top:0; right:0; bottom:0; left:0; opacity:0; transition:opacity .8s ease; display:flex; }
-  .folie.an { opacity:1; }
-  .folie.rechts { flex-direction:row-reverse; }
-  .foto { position:relative; width:620px; height:1080px; overflow:hidden; flex:none; -webkit-clip-path:polygon(0 0,100% 0,90% 100%,0 100%); clip-path:polygon(0 0,100% 0,90% 100%,0 100%); }
-  .rechts .foto { -webkit-clip-path:polygon(0 0,100% 0,100% 100%,10% 100%); clip-path:polygon(0 0,100% 0,100% 100%,10% 100%); }
-  .foto.zwei .teil { height:536px; overflow:hidden; } .foto.zwei .teil + .teil { margin-top:8px; }
-  .bild { display:block; width:100%; height:100%; object-fit:cover; transform:scale(1); }
-  .folie.zoom .bild { transform:scale(1.06); transition:transform var(--dauer,12s) linear; }
-  .foto::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg,rgba(10,4,20,.85) 0%,rgba(10,4,20,.5) 18%,rgba(10,4,20,0) 36%); }
-  .foto .logo { position:absolute; top:56px; left:50%; transform:translateX(-50%); width:340px; z-index:2; }
-  .text { flex:1; padding:56px 80px 56px; display:flex; flex-direction:column; position:relative;
-          background:radial-gradient(120% 90% at 100% 0%,#2a1446 0%,var(--grund) 60%); }
-  .text::before { content:""; position:absolute; top:0; left:-4px; width:8px; height:1080px; background:linear-gradient(180deg,#7a3fe0,var(--pink)); transform-origin:0 0; transform:skewX(-3.286deg); }
-  .rechts .text::before { left:auto; right:-4px; transform:skewX(3.286deg); }
-  .rubrik { font-size:92px; font-weight:700; line-height:1; letter-spacing:.5px; }
-  .rubrikEn { font-size:40px; font-style:italic; color:var(--akzent); margin-top:8px; }
-  .strich { width:120px; height:5px; background:linear-gradient(90deg,var(--pink),#7a3fe0); margin:24px 0 10px; border-radius:3px; }
-  .liste { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
-  .gericht { display:grid; grid-template-columns:1fr auto; column-gap:40px; }
-  .name { font-size:calc(48px * var(--g,1)); font-weight:700; line-height:1.08; }
-  .preis { font-size:calc(48px * var(--g,1)); font-weight:700; color:var(--akzent); white-space:nowrap; }
-  .de { grid-column:1/3; font-size:calc(36px * var(--g,1)); line-height:1.2; margin-top:4px; opacity:.95; }
-  .en { grid-column:1/3; font-size:calc(32px * var(--g,1)); font-style:italic; line-height:1.2; opacity:.85; margin-top:2px; }
-  .fuss { font-size:30px; color:var(--akzent); margin:6px 0 14px; }
-  .balken { position:absolute; left:80px; right:80px; bottom:32px; height:4px; background:rgba(255,255,255,.12); border-radius:2px; overflow:hidden; }
-  .balken i { display:block; height:100%; width:0; }
-  .folie.zoom .balken i { width:100%; background:var(--akzent); transition:width var(--dauer,12s) linear; }
-  .auftakt .voll { position:absolute; top:0; right:0; bottom:0; left:0; }
-  .auftakt .schleier { position:absolute; top:0; right:0; bottom:0; left:0; background:radial-gradient(60% 60% at 50% 50%,rgba(18,10,31,.55),rgba(18,10,31,.85)); }
-  .auftakt .mitte { position:absolute; top:0; right:0; bottom:0; left:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-  .auftakt .mitte img { width:760px; }
-  .auftakt h1 { font-size:88px; font-weight:700; margin-top:40px; }
-  .auftakt p { font-size:48px; font-style:italic; color:var(--akzent); margin-top:14px; }
-  .blickfang .voll { position:absolute; top:0; right:0; bottom:0; left:0; overflow:hidden; }
-  .blickfang .schleier { position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg,rgba(18,10,31,.55) 0%,rgba(18,10,31,0) 32%,rgba(18,10,31,0) 45%,rgba(18,10,31,.94) 88%); }
-  .blickfang .logo { position:absolute; top:56px; left:80px; width:380px; }
-  .blickfang .fusszeile { position:absolute; left:80px; right:80px; bottom:80px; display:flex; align-items:flex-end; justify-content:space-between; }
-  .blickfang h2 { font-size:140px; font-weight:700; line-height:1; }
-  .blickfang p { font-size:56px; font-style:italic; color:var(--akzent); margin-top:10px; }
-  .blickfang .ab { flex:none; font-size:100px; font-weight:700; line-height:1; white-space:nowrap; padding:26px 44px; border-radius:20px; background:linear-gradient(90deg,#7a3fe0,#b8236f); }
-  .preis small { font-size:.6em; font-weight:400; }
-  .blickfang .ab small { font-size:52px; font-weight:400; margin-right:18px; }
-  .warnung { outline:6px solid red; outline-offset:-6px; }
-
-  /* ---------- Handy (Hochformat): Karte zum Scrollen ---------- */
-  body.handy { min-height:100vh; }
-  .h-kopf { position:relative; height:46vh; min-height:280px; overflow:hidden; }
-  .h-kopf img.bild { position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%; object-fit:cover; }
-  .h-kopf::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; background:linear-gradient(180deg,rgba(18,10,31,.55),rgba(18,10,31,.25) 40%,var(--grund)); }
-  .h-kopf .mitte { position:absolute; top:0; right:0; bottom:0; left:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 24px; }
-  .h-kopf .mitte img { width:min(78vw,420px); }
-  .h-kopf h1 { font-size:30px; margin-top:18px; }
-  .h-kopf p { font-size:19px; font-style:italic; color:var(--akzent); margin-top:4px; }
-  .h-nav { position:sticky; top:0; z-index:5; display:flex; gap:8px; overflow-x:auto; padding:12px 16px; background:rgba(18,10,31,.94); backdrop-filter:blur(8px); scrollbar-width:none; }
-  .h-nav::-webkit-scrollbar { display:none; }
-  .h-nav a { flex:none; color:var(--text); text-decoration:none; font-size:17px; padding:8px 14px; border:1px solid rgba(201,166,255,.4); border-radius:999px; }
-  .h-nav a:active { background:rgba(201,166,255,.2); }
-  .h-rubrik { padding:28px 20px 8px; scroll-margin-top:64px; }
-  .h-rubrik img.bild { width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:18px; }
-  .h-rubrik h2 { font-size:34px; line-height:1; }
-  .h-rubrik .rubrikEn { font-size:19px; margin-top:4px; }
-  .h-rubrik .strich { margin:14px 0 6px; width:70px; height:4px; }
-  .h-rubrik .gericht { padding:14px 0; border-bottom:1px solid rgba(255,255,255,.08); column-gap:16px; }
-  .h-rubrik .name, .h-rubrik .preis { font-size:21px; }
-  .h-rubrik .de { font-size:17px; margin-top:3px; }
-  .h-rubrik .en { font-size:15px; }
-  .h-rubrik .fuss { font-size:15px; margin:12px 0 0; }
-  .h-ende { padding:32px 20px 48px; text-align:center; font-size:15px; opacity:.7; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; background:#fff; }
+  /* Blatt 1154.551 : 805.8898, immer ganz sichtbar und mittig */
+  #blatt { position:absolute; top:0; right:0; bottom:0; left:0; margin:auto; display:block; cursor:none; width:100vw; height:69.801vw; max-width:143.264vh; max-height:100vh; }
 </style>
 </head>
 <body>
-<div id="buehne"></div>
-<script src="karte.js"></script>
+<img id="blatt" alt="Speisekarte The Place Flachau, À la carte" src="bilder/blatt-1080.jpg?v=1"
+     srcset="bilder/blatt-1080.jpg?v=1 1547w, bilder/blatt-2160.jpg?v=1 3095w" sizes="143.264vh">
 <script>
 (function () {
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-
-  const K = window.KARTE;
-  if (!K) { setTimeout(() => location.reload(), 30000); return; }   // Karte nicht geladen (kein Netz): in 30 s erneut
-  const E = K.einstellungen, buehne = document.getElementById('buehne');
-  const euro = p => '€ ' + p.toFixed(2).replace('.', ',');
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const pruefen = location.search.includes('pruefen');
-  const gerichtHtml = x => `<div class="gericht"><div class="name">${esc(x.name)}</div><div class="preis">${x.ab ? '<small>ab</small> ' : ''}${euro(x.preis)}</div>
-    ${x.de ? `<div class="de">${esc(x.de)}</div>` : ''}${x.en ? `<div class="en">${esc(x.en)}</div>` : ''}</div>`;
-
-  // Handy oder Bildschirm? ?handy / ?schirm erzwingt die Ansicht
-  const handy = location.search.includes('handy') || (!location.search.includes("schirm") && innerHeight > innerWidth);
-  if (handy) return handyAnsicht();
-  document.body.className = 'schirm';
-
-  // ---------- Handy ----------
-  function handyAnsicht() {
-    document.body.className = 'handy';
-    buehne.remove();
-    const auf = K.folien.find(f => f.art === 'auftakt');
-    const teile = [];                      // gleiche Rubriken (z. B. Pizza 1–3) zusammenfassen
-    K.folien.filter(f => f.gerichte).forEach(f => {
-      const letzt = teile[teile.length - 1];
-      if (letzt && letzt.rubrik === f.rubrik) { letzt.gerichte = letzt.gerichte.concat(f.gerichte); if (f.fuss) letzt.fuesse.push(f.fuss); }
-      else teile.push(Object.assign({}, f, { gerichte: f.gerichte.slice(), fuesse: f.fuss ? [f.fuss] : [] }));
-    });
-    teile.forEach(t => t.fuesse = [...new Set(t.fuesse)]);
-    const id = (t, i) => 'r' + i;
-    document.body.innerHTML = `
-      <header class="h-kopf"><img class="bild" src="${esc(auf.bild)}" alt="">
-        <div class="mitte"><img src="bilder/logo.png" alt="The Place"><h1>${esc(auf.titel)}</h1><p>${esc(auf.unter)}</p></div></header>
-      <nav class="h-nav">${teile.map((t, i) => `<a href="#${id(t, i)}">${esc(t.rubrik)}</a>`).join('')}</nav>
-      ${teile.map((t, i) => `<section class="h-rubrik" id="${id(t, i)}">
-        <img class="bild" src="${esc(t.bild)}" alt="" loading="lazy">
-        <h2>${esc(t.rubrik)}</h2><div class="rubrikEn">${esc(t.rubrikEn)}</div><div class="strich"></div>
-        ${t.gerichte.map(gerichtHtml).join('')}
-        ${t.fuesse.map(x => `<div class="fuss">${esc(x)}</div>`).join('')}</section>`).join('')}
-      <footer class="h-ende">The Place · Restaurant &amp; Bar · Flachau</footer>`;
+  var STAND = 1;   // bei neuer Karte hochzählen, auch ?v= oben
+  // Handy (Hochformat) bekommt die lesbare Karte, ?schirm erzwingt das Blatt
+  if (location.search.indexOf('handy') >= 0 || (location.search.indexOf('schirm') < 0 && innerHeight > innerWidth)) { location.replace('diashow.html?handy'); return; }
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  // Beide Größen für den Netzausfall speichern (Name wie in sw.js)
+  if (window.caches && location.protocol === 'https:') caches.open('theplace-karte').then(function (c) {
+    [location.pathname, 'bilder/blatt-1080.jpg', 'bilder/blatt-2160.jpg'].forEach(function (u) { c.add(u).catch(function () {}); });
+  }).catch(function () {});
+  function wach() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); }
+  wach();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) wach(); });
+  // 5 Minuten nach dem Start und dann stündlich: neuer Stand im Netz, dann neu laden
+  function pruefeStand() {
+    fetch(location.pathname, { cache: 'reload' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      var m = /STAND = (\d+)/.exec(t);
+      if (m && +m[1] !== STAND) location.reload();
+    }).catch(function () {});
   }
-
-  // ---------- Bildschirm ----------
-  function passen() {
-    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
-    buehne.style.transform = `translate(${-960*s}px,${-540*s}px) scale(${s})`;
-  }
-  addEventListener('resize', passen); passen();
-
-  // Standzeit nach Textmenge, damit volle Folien lesbar bleiben
-  const woerter = f => (f.gerichte || []).reduce((n, g) => n + ([g.name, g.de, g.en].join(' ').match(/[^\s·]+/g) || []).length, 0);
-  const dauer = f => f.dauer || Math.max(E.sekundenMin, Math.min(E.sekundenMax, E.sekundenGrund + E.sekundenJeWort * woerter(f)));
-
-  const alle = rubrik => [].concat(...K.folien.filter(x => x.gerichte && x.rubrik === rubrik && !x.zusatz).map(x => x.gerichte));
-
-  const rubriken = () => K.folien.filter((f, i) => f.gerichte && K.folien.findIndex(x => x.gerichte && x.rubrik === f.rubrik) === i).map(f => {
-    const preise = alle(f.rubrik).map(g => g.preis), min = Math.min(...preise);
-    return { name: f.rubrik, preis: min, ab: Math.max(...preise) > min };
-  });
-
-  const els = K.folien.map(f => {
-    const d = document.createElement('section');
-    d.className = 'folie' + (f.art ? ' ' + f.art : '');
-    d.style.setProperty('--dauer', dauer(f) + 's');
-    if (f.art === 'auftakt') {
-      d.innerHTML = `<div class="voll"><img class="bild" src="${esc(f.bild)}" alt=""></div><div class="schleier"></div>
-        <div class="mitte"><img src="bilder/logo.png" alt="The Place"><h1>${esc(f.titel)}</h1><p>${esc(f.unter)}</p></div>`;
-    } else if (f.art === 'blickfang') {
-      const preise = alle(f.titel).map(g => g.preis);
-      d.innerHTML = `<div class="voll"><img class="bild" src="${esc(f.bild)}" alt=""></div><div class="schleier"></div><img class="logo" src="bilder/logo.png" alt="The Place">
-        <div class="fusszeile"><div><h2>${esc(f.titel)}</h2><p>${esc(f.unter)}</p></div>${preise.length ? `<div class="ab"><small>ab</small>${euro(Math.min(...preise))}</div>` : ''}</div>`;
-    } else {
-      const foto = f.bild2 ? [f.bild, f.bild2].map(b => `<div class="teil"><img class="bild" src="${esc(b)}" alt=""></div>`).join('') : `<img class="bild" src="${esc(f.bild)}" alt="">`;
-      d.innerHTML = `<div class="foto${f.bild2 ? ' zwei' : ''}">${foto}<img class="logo" src="bilder/logo.png" alt="The Place"></div>
-        <div class="text"><div class="rubrik">${esc(f.rubrik)}</div><div class="rubrikEn">${esc(f.rubrikEn)}</div><div class="strich"></div>
-        <div class="liste">${(f.gerichte || (f.art === 'inhalt' ? rubriken() : alle(f.rubrik).map(g => ({ name: g.name, preis: g.preis })))).map(gerichtHtml).join('')}</div>${f.fuss ? `<div class="fuss">${esc(f.fuss)}</div>` : ''}<div class="balken"><i></i></div></div>`;
-    }
-    buehne.appendChild(d);
-    return d;
-  });
-
-  // Schrift je Folie so groß wie möglich (gelesen wird aus Entfernung); passt selbst Stufe 1 nicht, warnt ?pruefen rot
-  function einpassen() {
-    els.forEach((d, i) => {
-      const l = d.querySelector('.liste'); if (!l) return;
-      const luft = () => { let h = 0; [...l.children].forEach(c => h += c.offsetHeight); return (l.clientHeight - h) / l.children.length; };
-      let g = 1.6;
-      do d.style.setProperty('--g', g); while (luft() < (l.children.length > 8 ? 4 : l.children.length > 5 ? 12 : 24) && (g = Math.round((g - .04) * 100) / 100) >= 1);
-      d.dataset.g = g; d.dataset.luft = Math.round(luft());
-      if (g < 1) { console.warn('Folie ' + (i + 1) + ' zu voll'); if (pruefen) d.classList.add('warnung'); }
-    });
-  }
-
-  let n = -1, runde = 0;
-  function zeige() {
-    const alt = els[n];
-    n = (n + 1) % els.length;
-    if (n === 0) {                           // neue Runde: Foto-Seite wechseln, Bühne leicht versetzen (Einbrennschutz)
-      runde++;
-      const seite = runde % 2 === 0;
-      els.forEach(d => { if (d !== alt) d.classList.toggle('rechts', seite); });
-      if (alt) setTimeout(() => alt.classList.toggle('rechts', seite), 900);
-      buehne.style.marginLeft = (runde % 3 - 1) * 3 + 'px';
-      buehne.style.marginTop = (runde % 2) * 3 + 'px';
-    }
-    const neu = els[n];
-    neu.classList.remove('zoom'); void neu.offsetWidth;
-    neu.classList.add('an', 'zoom');
-    if (alt && alt !== neu) { alt.classList.remove('an'); setTimeout(() => { if (!alt.classList.contains('an')) alt.classList.remove('zoom'); }, 900); }
-    if (!pruefen) setTimeout(zeige, dauer(K.folien[n]) * 1000);
-  }
-  if (pruefen) addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') zeige(); });
-
-  const bilder = [...new Set(K.folien.map(f => f.bild).concat(K.folien.filter(f => f.bild2).map(f => f.bild2), 'bilder/logo.png'))];
-  Promise.all(bilder.map(src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; })))
-    .then(() => { einpassen(); zeige(); wach(); vorrat(); });
-
-  // Alles schon beim ersten Start speichern, damit ein Netzausfall den Schirm nicht leert (Name wie in sw.js)
-  function vorrat() {
-    if (!window.caches || location.protocol !== 'https:') return;
-    caches.open('theplace-karte').then(c => bilder.concat(location.pathname, 'karte.js').forEach(u => c.add(u).catch(() => {}))).catch(() => {});
-  }
-
-  function wach() { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) wach(); });
-
-  // 5 Minuten nach dem Start und dann stündlich: Weicht die Karte im Netz von der gezeigten ab, neu laden.
-  // cache 'reload' holt am Browser-Speicher vorbei und frischt ihn auf, damit das Neuladen die neue Karte bekommt.
-  const pruefeStand = () => fetch('karte.js', { cache: 'reload' }).then(r => r.ok ? r.text() : null).then(t => {
-    if (!t) return;
-    const neu = {};
-    new Function('window', t)(neu);
-    if (neu.KARTE && JSON.stringify(neu.KARTE) !== JSON.stringify(K)) location.reload();
-  }).catch(() => {});
   setTimeout(pruefeStand, 300000);
   setInterval(pruefeStand, 3600000);
 })();
