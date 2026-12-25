@@ -1,4 +1,5 @@
 // Speisekarte The Place Flachau – hier Gerichte und Preise ändern.
+// art "blickfang" = ganzes Foto mit „ab“-Preis (günstigstes Gericht der Rubrik gleichen Namens, ohne zusatz: true).
 // Preis als Zahl (18.9 = € 18,90). Quelle: Druckkarte 2027 V3 (25.12.2026).
 window.KARTE = {
   einstellungen: {
@@ -43,16 +44,19 @@ window.KARTE = {
       { name: "Thai-Curry Gemüse", preis: 16.5, de: "Wok-Gemüse · Reis · Curry-Kurkuma-Ingwer-Sauce", en: "Wok vegetables · rice · curry, turmeric and ginger sauce" },
       { name: "Thai-Curry Huhn", preis: 18.5, de: "Wok-Gemüse · Hühnerbruststreifen · Reis · Curry-Kurkuma-Ingwer-Sauce", en: "Wok vegetables · chicken breast strips · rice · curry, turmeric and ginger sauce" } ] },
 
+    { art: "blickfang", titel: "Burger", unter: "Burgers", bild: "bilder/gross-burger.jpg", dauer: 6 },
     { rubrik: "Burger", rubrikEn: "Burgers", bild: "bilder/burger.jpg", gerichte: [
       { name: "Homestyle Burger", preis: 17.5, de: "Rinderpatty · Cheddar · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Beef patty · cheddar · lettuce · tomatoes · onion · sauce · French fries" },
       { name: "Crispy Chicken Burger", preis: 17.5, de: "Gebackenes Crispy-Hühnerpatty · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Crispy fried chicken patty · lettuce · tomatoes · onion · sauce · French fries" },
       { name: "Veggie Burger", preis: 14.9, de: "Gebackenes Gemüsepatty · Salat · Tomaten · Zwiebel · Sauce · Pommes frites", en: "Breaded vegetable patty · lettuce · tomatoes · onion · sauce · French fries" } ] },
 
-    { rubrik: "Hauptspeisen", rubrikEn: "Main courses", bild: "bilder/haupt.jpg", gerichte: [
+    { art: "blickfang", titel: "Hauptspeisen", unter: "Main courses", bild: "bilder/gross-koch.jpg", dauer: 6 },
+    { rubrik: "Hauptspeisen", rubrikEn: "Main courses", bild: "bilder/haupt.jpg", bild2: "bilder/steak.jpg", gerichte: [
       { name: "Grillplatte", preis: 27.9, de: "Rinderfilet · Hühnerbrustfilet · Mediterranes Gemüse · Kräuterbutter · Pommes frites · Verschiedene Saucen", en: "Beef fillet · chicken breast fillet · Mediterranean vegetables · herb butter · French fries · various sauces" },
       { name: "Wiener Schnitzel", preis: 18.9, de: "Schnitzel · Pommes frites", en: "Wiener schnitzel · French fries" },
       { name: "Cordon bleu", preis: 22.9, de: "Gebackenes Hühnerfilet, gefüllt mit Schinken und Käse · Pommes frites", en: "Fried chicken fillet filled with ham and cheese · French fries" } ] },
 
+    { art: "blickfang", titel: "Hausgemachte Pizza", unter: "Homemade Italian-style pizza", bild: "bilder/gross-pizza.jpg", dauer: 6 },
     { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
       { name: "Margherita", preis: 11.9, de: "Tomatensauce · Mozzarella · Oregano", en: "Tomato sauce · mozzarella · oregano" },
       { name: "Salami", preis: 14.9, de: "Tomatensauce · Mozzarella · Salami · Oregano", en: "Tomato sauce · mozzarella · salami · oregano" },
@@ -67,10 +71,10 @@ window.KARTE = {
       { name: "The Place", preis: 17.9, de: "Tomatensauce · Mozzarella · Salami · Schinken · Speck · Zwiebel · Pfefferoni · Oliven · Mais · Oregano", en: "Tomato sauce · mozzarella · salami · ham · bacon · onion · pepperoncini · olives · corn · oregano" },
       { name: "Parma", preis: 18.9, de: "Tomatensauce · Mozzarella · Prosciutto crudo · Parmigiano · Rucola · Oregano", en: "Tomato sauce · mozzarella · prosciutto crudo · Parmigiano · rocket · oregano" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", zusatz: true, gerichte: [
       { name: "Extra-Zutaten", preis: 2, de: "Mais · Zwiebel · Knoblauch · Oliven · Champignons · Pfefferoni · Salami · Schinken · Speck · Mozzarella", en: "Extra ingredients: corn · onion · garlic · olives · button mushrooms · pepperoncini · salami · ham · bacon · mozzarella" } ] },
 
-    { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert1.jpg", gerichte: [
+    { rubrik: "Dessert", rubrikEn: "Desserts", bild: "bilder/dessert1.jpg", bild2: "bilder/eis.jpg", gerichte: [
       { name: "Lauwarmer Schokoladenkuchen", preis: 9.5, de: "Vanilleeis", en: "Warm chocolate cake · vanilla ice cream" },
       { name: "Crème brûlée", preis: 7.5 },
       { name: "Crêpe", preis: 11.9, de: "Nutella · 1 Kugel Eis · Sahne", en: "Nutella · one scoop of ice cream · whipped cream" } ] }
