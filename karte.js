@@ -4,8 +4,9 @@
 window.KARTE = {
   einstellungen: {
     sekundenGrund: 4,       // Grunddauer je Folie
-    sekundenJeGericht: 2,   // plus je Gericht
-    sekundenMax: 14
+    sekundenJeWort: 0.2,    // plus je Wort auf der Folie
+    sekundenMin: 7,
+    sekundenMax: 20
   },
   folien: [
     { art: "auftakt", bild: "bilder/auftakt.jpg", dauer: 7,
@@ -53,7 +54,7 @@ window.KARTE = {
       { name: "Wiener Schnitzel", preis: 18.9, de: "Schnitzel · Pommes frites", en: "Wiener schnitzel · French fries" },
       { name: "Cordon bleu", preis: 22.9, de: "Gebackenes Hühnerfilet, gefüllt mit Schinken und Käse · Pommes frites", en: "Fried chicken fillet filled with ham and cheese · French fries" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza1.jpg", gross: false, gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gross: false, gerichte: [
       { name: "Margherita", preis: 11.9, de: "Tomatensauce · Mozzarella · Oregano", en: "Tomato sauce · mozzarella · oregano" },
       { name: "Salami", preis: 14.9, de: "Tomatensauce · Mozzarella · Salami · Oregano", en: "Tomato sauce · mozzarella · salami · oregano" },
       { name: "Cardinale", preis: 14.9, de: "Tomatensauce · Mozzarella · Schinken · Oregano", en: "Tomato sauce · mozzarella · ham · oregano" } ] },
@@ -63,7 +64,7 @@ window.KARTE = {
       { name: "Americano", preis: 15.9, de: "Tomatensauce · Mozzarella · Salami · Mais · Oregano", en: "Tomato sauce · mozzarella · salami · corn · oregano" },
       { name: "Diavolo Piccante", preis: 16.9, de: "Tomatensauce · Mozzarella · Scharfe Salami · Pfefferoni · Chili · Knoblauch · Zwiebel · Oregano", en: "Tomato sauce · mozzarella · spicy salami · pepperoncini · chili · garlic · onion · oregano" } ] },
 
-    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza3.jpg", gross: false, gerichte: [
+    { rubrik: "Hausgemachte Pizza", rubrikEn: "Nach italienischer Art · Homemade Italian-style pizza", bild: "bilder/pizza2.jpg", gross: false, gerichte: [
       { name: "The Place", preis: 17.9, de: "Tomatensauce · Mozzarella · Salami · Schinken · Speck · Zwiebel · Pfefferoni · Oliven · Mais · Oregano", en: "Tomato sauce · mozzarella · salami · ham · bacon · onion · pepperoncini · olives · corn · oregano" },
       { name: "Parma", preis: 18.9, de: "Tomatensauce · Mozzarella · Prosciutto crudo · Parmigiano · Rucola · Oregano", en: "Tomato sauce · mozzarella · prosciutto crudo · Parmigiano · rocket · oregano" },
       { name: "Extra-Zutaten", preis: 2, de: "Mais · Zwiebel · Knoblauch · Oliven · Champignons · Pfefferoni · Salami · Schinken · Speck · Mozzarella", en: "Extra ingredients: corn · onion · garlic · olives · button mushrooms · pepperoncini · salami · ham · bacon · mozzarella" } ] },
